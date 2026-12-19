@@ -4,11 +4,12 @@ namespace App\Swagger\EndPoints;
 
 /**
  * @OA\Info(
- *     title="Inventory Systems",
+ *     title="Inventory Management API",
  *     version="1.0.0",
- *     description="API Documentation for Inventory System",
+ *     description="API documentation for the Inventory Management System by Ahmed Fekry",
  *     @OA\Contact(
- *         email="support@mafqood.com"
+ *         name="Ahmed Fekry",
+ *         url="https://github.com/Fekryelsherif"
  *     )
  * )
  *
