@@ -4,6 +4,22 @@ A Laravel REST API for inventory, purchasing, production, sales orders, waste, s
 
 The core of the project is a FIFO inventory engine: every stock increase creates a costed batch, while stock decreases consume the oldest available batches first. Inventory changes run inside database transactions with row locking, and every movement records the quantity before and after the operation together with its unit and total cost.
 
+## Live Demo
+
+- **API:** https://inventory-system-production-211e7893.up.railway.app
+- **Swagger UI:** https://inventory-system-production-211e7893.up.railway.app/api/documentation
+- **Demo email:** `demo@inventory.test`
+- **Demo password:** `Demo@Inventory2026!`
+
+To try the protected endpoints:
+
+1. Open Swagger UI and run `POST /api/auth/login` with the demo credentials above.
+2. Copy the returned Sanctum token.
+3. Click **Authorize** in Swagger UI and paste the token.
+4. Run endpoints such as `GET /api/items`, `GET /api/categories`, or `GET /api/units`.
+
+The live environment contains sample data for evaluation only, including units, categories, suppliers, raw and finished items, inventory batches, purchase orders, a goods receipt note, a recipe, production orders, sales orders, waste, a stock count, stock movements, and notifications. Demo data may be changed by visitors or reset. The first request can take a little longer while the free hosting service wakes up.
+
 ## Highlights
 
 - **FIFO batch costing** for orders, production, waste, and stock adjustments
@@ -128,7 +144,16 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Create the database, then run the migrations and seed the initial admin account:
+Create the database. To seed an administrator and/or the public demo dataset, set the relevant values in `.env` first:
+
+```env
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=change-this-password
+DEMO_USER_EMAIL=demo@inventory.test
+DEMO_USER_PASSWORD=change-this-demo-password
+```
+
+Then run the migrations and seeders:
 
 ```bash
 php artisan migrate --seed
@@ -147,7 +172,7 @@ The API is available at `http://127.0.0.1:8000/api`, and Swagger UI is available
 http://127.0.0.1:8000/api/documentation
 ```
 
-The seeded administrator credentials are defined in `database/seeders/AdminSeeder.php`. Change them before using the project outside a local development environment.
+No default administrator password is stored in the codebase. The administrator and demo seeders are idempotent and read their credentials from environment variables.
 
 OTP password reset sends email through Laravel Mail, so configure the `MAIL_*` settings in `.env` before testing that flow. The default queue connection is `sync`; configure a production queue connection and worker if notifications should be processed asynchronously.
 
