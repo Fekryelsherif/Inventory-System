@@ -1,5 +1,7 @@
 # Inventory Management API
 
+[![Tests](https://github.com/Fekryelsherif/Inventory-System/actions/workflows/tests.yml/badge.svg)](https://github.com/Fekryelsherif/Inventory-System/actions/workflows/tests.yml)
+
 A Laravel REST API for inventory, purchasing, production, sales orders, waste, stock counts, and operational reporting. The system is designed for businesses that need batch-level stock control and accurate cost calculation, including food and beverage, retail, and light manufacturing workflows.
 
 The core of the project is a FIFO inventory engine: every stock increase creates a costed batch, while stock decreases consume the oldest available batches first. Inventory changes run inside database transactions with row locking, and every movement records the quantity before and after the operation together with its unit and total cost.
@@ -16,9 +18,9 @@ To try the protected endpoints:
 1. Open Swagger UI and run `POST /api/auth/login` with the demo credentials above.
 2. Copy the returned Sanctum token.
 3. Click **Authorize** in Swagger UI and paste the token.
-4. Run endpoints such as `GET /api/items`, `GET /api/categories`, or `GET /api/units`.
+4. Run endpoints such as `GET /api/items`, `GET /api/categories`, or `GET /api/units`. You can also create a sales order to see FIFO stock deduction, cost, and profit calculation in action.
 
-The live environment contains sample data for evaluation only, including units, categories, suppliers, raw and finished items, inventory batches, purchase orders, a goods receipt note, a recipe, production orders, sales orders, waste, a stock count, stock movements, and notifications. Demo data may be changed by visitors or reset. The first request can take a little longer while the free hosting service wakes up.
+The live environment is an isolated interactive sandbox containing sample data for evaluation only, including units, categories, suppliers, raw and finished items, inventory batches, purchase orders, a goods receipt note, a recipe, production orders, sales orders, waste, a stock count, stock movements, and notifications. The demo account can create and update sandbox records so reviewers can exercise the workflows end to end; it has no access to real business data. Demo data may be changed by visitors or reset. The first request can take a little longer while the free hosting service wakes up.
 
 ## Highlights
 
@@ -227,11 +229,21 @@ When stock is received, the system stores a separate batch with its quantity, re
 
 This makes sales profit, production cost, waste cost, and inventory valuation traceable to the batches that supplied the stock.
 
+## Testing
+
+Run the automated test suite with:
+
+```bash
+php artisan test
+```
+
+The feature tests cover the core FIFO order flow: selling 12 units supplied by batches of 10 at a unit cost of 5 and 10 at a unit cost of 8 produces a total cost of 66 and leaves 8 units in the newer batch. They also verify that an order exceeding available stock is rolled back without changing batches, inventory, orders, or stock movements. GitHub Actions runs the suite on every push to `main` and on pull requests.
+
 ## Roadmap
 
 - Multi-branch and multi-warehouse stock
 - Accounting and e-invoicing integrations
-- Expanded automated test coverage for FIFO and production workflows
+- Expanded automated test coverage for production workflows
 - Real-time dashboard updates
 - Demand forecasting and reorder suggestions
 
