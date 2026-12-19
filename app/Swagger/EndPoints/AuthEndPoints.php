@@ -22,8 +22,8 @@ class AuthEndPoints
      *         required=true,
      *         @OA\JsonContent(
      *             required={"email","password"},
-     *             @OA\Property(property="email", type="string", format="email",example="admin@system.com"),
-     *            @OA\Property(property="password", type="string", format="password",example="123456"),
+     *             @OA\Property(property="email", type="string", format="email",example="demo@inventory.test"),
+     *            @OA\Property(property="password", type="string", format="password",example="Demo@Inventory2026!"),
      *         )
      *     ),
      *     @OA\Response(
