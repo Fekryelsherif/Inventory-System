@@ -120,6 +120,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (!app()->runningInConsole() || !in_array('config:cache', $_SERVER['argv'] ?? [], true)) { config(['l5-swagger.defaults.scanOptions.analyser' => new \OpenApi\Analysers\ReflectionAnalyser([new \OpenApi\Analysers\AttributeAnnotationFactory(), new \OpenApi\Analysers\DocBlockAnnotationFactory()])]); }
         //
     }
 }
