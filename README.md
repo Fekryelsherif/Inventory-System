@@ -109,8 +109,8 @@ Key design choices:
 
 ## Tech Stack
 
-- PHP 8.1+
-- Laravel 10
+- PHP 8.3+
+- Laravel 13
 - MySQL
 - Laravel Sanctum
 - L5-Swagger / OpenAPI
@@ -121,7 +121,7 @@ Key design choices:
 
 ### Prerequisites
 
-- PHP 8.1 or newer with the extensions required by Laravel
+- PHP 8.3 or newer with the extensions required by Laravel
 - Composer
 - MySQL
 

@@ -1,13 +1,19 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Inventory Systems",
-        "description": "API Documentation for Inventory System",
+        "title": "Inventory Management API",
+        "description": "API documentation for the Inventory Management System by Ahmed Fekry",
         "contact": {
-            "email": "support@mafqood.com"
+            "name": "Ahmed Fekry",
+            "url": "https://github.com/Fekryelsherif"
         },
         "version": "1.0.0"
     },
+    "servers": [
+        {
+            "url": "/"
+        }
+    ],
     "paths": {
         "/api/auth/login": {
             "post": {
@@ -29,12 +35,12 @@
                                     "email": {
                                         "type": "string",
                                         "format": "email",
-                                        "example": "admin@system.com"
+                                        "example": "demo@inventory.test"
                                     },
                                     "password": {
                                         "type": "string",
                                         "format": "password",
-                                        "example": "123456"
+                                        "example": "Demo@Inventory2026!"
                                     }
                                 },
                                 "type": "object"
@@ -595,13 +601,13 @@
                                     },
                                     "type": {
                                         "type": "string",
+                                        "example": "raw",
                                         "default": "raw",
                                         "enum": [
                                             "raw",
                                             "semi-finished",
                                             "finished"
-                                        ],
-                                        "example": "raw"
+                                        ]
                                     },
                                     "image": {
                                         "type": "string",
