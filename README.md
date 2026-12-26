@@ -2,6 +2,8 @@
 
 [![Tests](https://github.com/Fekryelsherif/Inventory-System/actions/workflows/tests.yml/badge.svg)](https://github.com/Fekryelsherif/Inventory-System/actions/workflows/tests.yml)
 
+[Swagger](https://inventory-system-production-211e7893.up.railway.app/api/documentation) · [CI](https://github.com/Fekryelsherif/Inventory-System/actions/workflows/tests.yml)
+
 A Laravel REST API for inventory, purchasing, production, sales orders, waste, stock counts, and operational reporting. The system is designed for businesses that need batch-level stock control and accurate cost calculation, including food and beverage, retail, and light manufacturing workflows.
 
 The core of the project is a FIFO inventory engine: every stock increase creates a costed batch, while stock decreases consume the oldest available batches first. Inventory changes run inside database transactions with row locking, and every movement records the quantity before and after the operation together with its unit and total cost.
